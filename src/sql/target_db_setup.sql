@@ -1,3 +1,9 @@
+DROP TABLE IF EXISTS fact_invoice_line;
+DROP TABLE IF EXISTS dim_bill_info;
+DROP TABLE IF EXISTS dim_customer;
+DROP TABLE IF EXISTS dim_date;
+DROP TABLE IF EXISTS dim_track;
+
 CREATE TABLE IF NOT EXISTS dim_track (
     track_id INT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,

@@ -8,10 +8,11 @@ from sqlalchemy import create_engine
 
 def setup_target_db(target_engine):
     TARGET_SETUP_SQL = Path(Path.cwd() / "src/sql/target_db_setup.sql")
-    
+
     query = TARGET_SETUP_SQL.read_text(encoding="utf-8")
     with target_engine.begin() as db:
         db.exec_driver_sql(query)
+
 
 def load_dim_track(source, target):
     query = """SELECT 
@@ -31,24 +32,16 @@ JOIN artist a ON a.artist_id = al.artist_id
 JOIN genre g ON g.genre_id = t.genre_id 
 JOIN media_type mt ON mt.media_type_id = t.media_type_id"""
     df = pd.read_sql(query, source)
-    df.to_sql(
-        name="dim_track",
-        con=target,
-        index=False,
-        if_exists="append"
-    )
+    df.to_sql(name="dim_track", con=target, index=False, if_exists="append")
 
     return df
 
+
 def load_dim_customer(source, target):
     df = pd.read_sql("SELECT * FROM customer", source)
-    df.to_sql(
-        name="dim_customer",
-        con=target,
-        index=False,
-        if_exists="append"
-    )
-    return df 
+    df.to_sql(name="dim_customer", con=target, index=False, if_exists="append")
+    return df
+
 
 def load_dim_bill_info(source, target):
     query = """SELECT 
@@ -67,6 +60,7 @@ FROM invoice i"""
         if_exists="append",
     )
     return df
+
 
 def load_dim_date(source, target):
     query = """SELECT DISTINCT
@@ -88,6 +82,7 @@ FROM invoice i;"""
         if_exists="append",
     )
     return df
+
 
 def load_fact_invoice_line(source, target):
     query = """SELECT 
@@ -113,6 +108,8 @@ JOIN track t ON t.track_id=il.track_id
     )
 
     return df
+
+
 def main():
     load_dotenv()
 
@@ -134,7 +131,7 @@ def main():
     load_dim_bill_info(source, target)
     load_dim_date(source, target)
     load_fact_invoice_line(source, target)
-    
-    
+
+
 if __name__ == "__main__":
     main()

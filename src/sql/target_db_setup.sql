@@ -36,10 +36,8 @@ CREATE TABLE IF NOT EXISTS dim_bill_info (
     postal_code VARCHAR(20)
 );
 
-
 CREATE TABLE IF NOT EXISTS dim_date (
-    date_id INTEGER PRIMARY KEY,
-    full_date DATE,
+    full_date DATE PRIMARY KEY,
     day INTEGER,
     day_name VARCHAR(20),
     day_of_week INTEGER,
@@ -47,16 +45,14 @@ CREATE TABLE IF NOT EXISTS dim_date (
     month INTEGER,
     month_name VARCHAR(20),
     quarter INTEGER,
-    year INTEGER,
-    is_weekend BOOLEAN,
-    is_holiday BOOLEAN
+    year INTEGER
 );
 
 CREATE TABLE IF NOT EXISTS fact_invoice_line (
     invoice_line_id INTEGER PRIMARY KEY,
     customer_id INTEGER REFERENCES dim_customer(customer_id),
     track_id INTEGER REFERENCES dim_track(track_id),
-    date_id INTEGER REFERENCES dim_date(date_id),
+    full_date DATE REFERENCES dim_date(full_date),
     bill_id INTEGER REFERENCES dim_bill_info(bill_id),
     unit_price NUMERIC(10,2),
     quantity INTEGER,
